@@ -83,6 +83,7 @@ declare -a CONFLICT_FILES=(
   "$HOME/.zprofile"
   "$HOME/.zshenv"
   "$HOME/.gitconfig"
+  "$HOME/.codex/AGENTS.md"
   "$HOME/.config/karabiner/karabiner.json"
   "$HOME/.config/aerospace/aerospace.toml"
   "$HOME/.config/sketchybar"
@@ -95,38 +96,31 @@ declare -a CONFLICT_FILES=(
   "$HOME/Library/Application Support/com.mitchellh.ghostty/config"
 )
 
-NEEDS_BACKUP=0
 for path in "${CONFLICT_FILES[@]}"; do
-  if [ -e "$path" ] && [ ! -L "$path" ]; then
-    NEEDS_BACKUP=1; break
+  [ -e "$path" ] && [ ! -L "$path" ] || continue
+  # Stow may have linked a whole directory. Never move files through it.
+  parent="${path%/*}"
+  while [ "$parent" != "$HOME" ] && [ ! -L "$parent" ]; do
+    parent="${parent%/*}"
+  done
+  [ "$parent" = "$HOME" ] || continue
+
+  dst="$BACKUP_DIR/${path#$HOME/}"
+  info "Backing up $path to $dst"
+  if [ "$DRY_RUN" = 0 ]; then
+    mkdir -p "$(dirname "$dst")"
+    mv "$path" "$dst"
   fi
 done
-
-if [ "$NEEDS_BACKUP" = 1 ]; then
-  step "Backing up existing real files to $BACKUP_DIR"
-  [ "$DRY_RUN" = 0 ] && mkdir -p "$BACKUP_DIR"
-  for path in "${CONFLICT_FILES[@]}"; do
-    if [ -e "$path" ] && [ ! -L "$path" ]; then
-      rel="${path#$HOME/}"
-      dst="$BACKUP_DIR/$rel"
-      info "  $path"
-      if [ "$DRY_RUN" = 1 ]; then
-        echo "  [dry-run] mv \"$path\" \"$dst\""
-      else
-        mkdir -p "$(dirname "$dst")"
-        mv "$path" "$dst"
-      fi
-    fi
-  done
-  info "Originals preserved in $BACKUP_DIR — diff against new symlinks if needed."
-fi
 
 # ----------------------------------------------------------------------------
 # 6. Stow symlinks
 # ----------------------------------------------------------------------------
 step "Stowing dotfiles"
+# Keep Codex credentials and session data outside the repository.
+run 'mkdir -p "$HOME/.codex"'
 PACKAGES=(zsh git ghostty starship aerospace karabiner sketchybar borders
-          tmux atuin fastfetch claude services musictags)
+          tmux atuin fastfetch codex claude services musictags)
 
 for pkg in "${PACKAGES[@]}"; do
   [ -d "$DOTFILES/$pkg" ] || continue

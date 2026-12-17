@@ -21,7 +21,7 @@ Re-run any time — the script is idempotent (Stow `--restow`, brew bundle, defa
 - **Terminal**: Ghostty + Zsh + Starship + tmux (omerxx plugins)
 - **Voice**: Spokenly (set its global hotkey to **F18**)
 - **Modern CLI**: atuin, fzf, ripgrep, fd, eza, bat, zoxide, delta, lazygit, btop, dust, tldr, fastfetch
-- **AI dev**: Claude Code with managed `~/.claude/`
+- **AI dev**: Codex CLI and Claude Code with managed `~/.claude/`
 
 ## Layout
 
@@ -40,6 +40,7 @@ Each top-level directory is a Stow "package" mirroring `$HOME`:
 | `tmux/`      | `~/.config/tmux/tmux.conf`                                     |
 | `atuin/`     | `~/.config/atuin/config.toml`                                  |
 | `fastfetch/` | `~/.config/fastfetch/`                                         |
+| `codex/`     | `~/.codex/AGENTS.md`                                           |
 | `claude/`    | `~/.claude/`                                                   |
 | `services/`  | `~/Library/Services/` (Finder Quick Actions)                   |
 
@@ -49,15 +50,12 @@ Hyper = `⌘⌃⌥⇧` (sent when holding Caps Lock).
 
 **App launchers**
 
-| Chord     | App      |
-|-----------|----------|
-| Hyper+A   | Arc      |
-| Hyper+W   | Ghostty  |
-| Hyper+S   | Slack    |
-| Hyper+C   | Cursor   |
-| Hyper+D   | Craft    |
-| Hyper+E   | WhatsApp |
-| Hyper+M   | Spotify  |
+| Chord     | App           |
+|-----------|---------------|
+| Hyper+A   | Google Chrome |
+| Hyper+G   | Ghostty       |
+| Hyper+E   | WhatsApp      |
+| Hyper+C   | ChatGPT       |
 
 **AeroSpace**
 

@@ -5,7 +5,6 @@
 - **Package manager**: prefer `bun` over `npm`/`yarn`/`pnpm` when both lockfiles or both binaries are present. Fall back to whatever the project's lockfile dictates.
 - **Formatters**: `prettier` for JS/TS, `ruff format` for Python. Don't add a formatter the project doesn't already have.
 - **Shell tools**: prefer `rg` over `grep`, `fd` over `find`, `eza` over `ls`, `bat` over `cat` when running commands for me. (These all live in the user's `$PATH`.)
-- **Editor**: `cursor` (set as `$EDITOR`).
 - **Git**: `delta` is configured as the pager — `git diff` output is already pretty.
 
 ## Aesthetic

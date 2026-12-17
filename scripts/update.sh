@@ -16,8 +16,10 @@ brew bundle --file="$DOTFILES/Brewfile"
 brew upgrade
 
 step "restow"
+# Keep Codex credentials and session data outside the repository.
+mkdir -p "$HOME/.codex"
 PACKAGES=(zsh git ghostty starship aerospace karabiner sketchybar borders
-          tmux atuin fastfetch claude)
+          tmux atuin fastfetch codex claude)
 for pkg in "${PACKAGES[@]}"; do
   [ -d "$pkg" ] && stow --restow --target="$HOME" "$pkg"
 done

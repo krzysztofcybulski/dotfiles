@@ -28,7 +28,6 @@
 [core]
 	pager = delta
 	excludesfile = ~/.config/git/ignore
-	editor = cursor --wait
 
 [interactive]
 	diffFilter = delta --color-only
