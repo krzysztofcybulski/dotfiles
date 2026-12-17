@@ -58,8 +58,7 @@ cask "karabiner-elements"
 # Terminal & dev
 # ============================================================================
 cask "ghostty"
-cask "cursor"
-cask "docker-desktop"          # the `docker` cask was renamed in 2025
+cask "codex"
 
 # ============================================================================
 # Fonts
@@ -71,8 +70,8 @@ cask "sf-symbols"
 # ============================================================================
 # Apps
 # ============================================================================
-cask "arc"
-cask "slack"
+cask "google-chrome"
+cask "chatgpt"
 cask "spotify"
 cask "whatsapp"
 cask "craft"
