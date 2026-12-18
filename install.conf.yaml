@@ -1,0 +1,65 @@
+- defaults:
+    link:
+      create: true
+      relink: true
+    shell:
+      stdin: true
+      stdout: true
+      stderr: true
+      quiet: true
+
+- link:
+    ~/.config/karabiner: config/karabiner
+    ~/.codex/AGENTS.md: config/codex/AGENTS.md
+    ~/.hammerspoon: config/hammerspoon
+    ~/Library/Application Support/com.mitchellh.ghostty: config/ghostty
+    ~/.gitignore_global: config/git/.gitignore_global
+
+- shell:
+    - description: Install Homebrew and apps
+      command: |
+        set -e
+        if ! command -v brew >/dev/null; then
+          /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+        fi
+        brew bundle --file=Brewfile
+
+    - description: Configure macOS
+      command: |
+        /usr/libexec/PlistBuddy -c 'Set :AppleSymbolicHotKeys:64:enabled false' \
+          -c 'Set :AppleSymbolicHotKeys:65:enabled false' \
+          ~/Library/Preferences/com.apple.symbolichotkeys.plist 2>/dev/null || true
+        killall cfprefsd 2>/dev/null || true
+
+        defaults write com.apple.dock persistent-apps -array
+        defaults write com.apple.dock autohide -bool true
+        defaults write com.apple.dock autohide-delay -float 0
+        defaults write com.apple.dock autohide-time-modifier -float 0.15
+        for corner in tl tr bl br; do
+          defaults write com.apple.dock "wvous-$corner-corner" -int 0
+        done
+        defaults write -g ApplePressAndHoldEnabled -bool false
+        defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
+        defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
+        defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
+        defaults write NSGlobalDomain _HIHideMenuBar -bool true
+        killall Dock SystemUIServer
+
+    - description: Install Node.js via nvm
+      command: |
+        export NVM_DIR="$HOME/.nvm"
+        if [ ! -s "$NVM_DIR/nvm.sh" ]; then
+          curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+        fi
+        . "$NVM_DIR/nvm.sh" && nvm install node && nvm use node
+
+    - description: Open apps for setup
+      command: |
+        for app in Karabiner-Elements Raycast Hammerspoon "Google Chrome" ChatGPT Craft Spotify WhatsApp; do
+          open -a "$app" || exit 1
+          printf 'Opened %s. Press Enter to continue… ' "$app"
+          read -r reply || break
+        done
+
+    - description: Sign in to GitHub
+      command: gh auth status >/dev/null 2>&1 || gh auth login

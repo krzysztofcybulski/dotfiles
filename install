@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -e
+
+cd "$(dirname "${BASH_SOURCE[0]}")"
+git submodule sync --quiet --recursive -- dotbot
+git submodule update --init --recursive -- dotbot
+
+# A newly installed Homebrew may not be on this shell's PATH yet.
+export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+exec ./dotbot/bin/dotbot -d "$PWD" -c "$PWD/install.conf.yaml" --exit-on-failure "$@"
