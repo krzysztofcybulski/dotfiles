@@ -13,6 +13,8 @@
     ~/.codex/AGENTS.md: config/codex/AGENTS.md
     ~/.hammerspoon: config/hammerspoon
     ~/Library/Application Support/com.mitchellh.ghostty: config/ghostty
+    ~/Library/Services/Open Codex Here.workflow: config/Open Codex Here.workflow
+    ~/.config/dotfiles.zsh: config/terminal.zsh
     ~/.gitignore_global: config/git/.gitignore_global
 
 - shell:
@@ -23,6 +25,25 @@
           /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
         fi
         brew bundle --file=Brewfile
+
+    - description: Register Open Codex Here in Finder
+      command: /System/Library/CoreServices/pbs -update
+
+    - description: Load terminal shortcuts in Zsh
+      command: |
+        rc="${ZDOTDIR:-$HOME}/.zshrc"
+        line='source "$HOME/.config/dotfiles.zsh"'
+        grep -Fqx "$line" "$rc" 2>/dev/null || printf '\n%s\n' "$line" >> "$rc"
+
+    - description: Set key repeat, autocorrect, file extensions and screenshot location
+      command: |
+        set -e
+        defaults write -g KeyRepeat -int 1
+        defaults write -g InitialKeyRepeat -int 15
+        defaults write -g NSAutomaticSpellingCorrectionEnabled -bool false
+        defaults write -g AppleShowAllExtensions -bool true
+        mkdir -p "$HOME/Pictures/Screenshots"
+        defaults write com.apple.screencapture location -string "$HOME/Pictures/Screenshots"
 
     - description: Configure macOS
       command: |
