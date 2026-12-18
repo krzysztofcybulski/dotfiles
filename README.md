@@ -19,3 +19,12 @@ regular files in place and reports conflicts.
 Hold Caps Lock and press **A** for Google Chrome, **G** for Ghostty,
 **E** for WhatsApp, or **C** for ChatGPT. Karabiner handles these shortcuts.
 Hammerspoon redirects Apple Music to Spotify.
+
+Right-click a folder in Finder and choose **Services → Open Codex Here**
+to start Codex in that folder in Ghostty.
+
+Each new interactive Zsh terminal shows a random Pokémon. Use
+`mkcd "my project"` to create a directory and enter it.
+
+The full install also speeds up key repeat, disables autocorrect, shows file
+extensions and saves new screenshots in `~/Pictures/Screenshots`.

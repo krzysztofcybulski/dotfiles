@@ -1,4 +1,7 @@
+tap "yannjor/krabby"
+
 brew "gh"
+brew "yannjor/krabby/krabby"
 
 cask "codex"
 cask "google-chrome"
