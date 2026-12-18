@@ -1,90 +1,21 @@
-# Krzysztof's Dotfiles
+# macOS dotfiles
 
-Single-machine macOS power-user setup. GNU Stow + Brewfile + idempotent `bootstrap.sh`.
+Clone this repo on a Mac with Git and Python 3.7+ installed.
 
-## Install
-
-```bash
-git clone <repo> ~/Projects/dotfiles
-cd ~/Projects/dotfiles
-./bootstrap.sh
+```sh
+git clone https://github.com/krzysztofcybulski/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./install
 ```
 
-Re-run any time — the script is idempotent (Stow `--restow`, brew bundle, defaults are write-on-each-run).
+The installer fetches Dotbot, links the files in [config](config), installs the
+[Brewfile](Brewfile) and Node.js via nvm, then walks through app setup and GitHub sign-in.
+It also clears pinned Dock apps, hides the Dock and menu bar, disables Spotlight
+shortcuts and hot corners, and adjusts keyboard and trackpad settings.
 
-## Stack
+Use `./install --only link` to link the configs alone. Dotbot leaves existing
+regular files in place and reports conflicts.
 
-- **Window manager**: AeroSpace + JankyBorders + SketchyBar
-- **Theme everywhere**: Tokyo Night
-- **Font**: Maple Mono NF
-- **Key remap**: Karabiner — Caps Lock = Hyper (held) / F18 (tapped → Spokenly)
-- **Terminal**: Ghostty + Zsh + Starship + tmux (omerxx plugins)
-- **Voice**: Spokenly (set its global hotkey to **F18**)
-- **Modern CLI**: atuin, fzf, ripgrep, fd, eza, bat, zoxide, delta, lazygit, btop, dust, tldr, fastfetch
-- **AI dev**: Codex CLI and Claude Code with managed `~/.claude/`
-
-## Layout
-
-Each top-level directory is a Stow "package" mirroring `$HOME`:
-
-| Package      | Symlinks to                                                    |
-|--------------|----------------------------------------------------------------|
-| `zsh/`       | `~/.zshrc`, `~/.zprofile`, `~/.zshenv`, `~/.config/zsh/`       |
-| `git/`       | `~/.gitconfig`, `~/.config/git/ignore`                         |
-| `ghostty/`   | `~/Library/Application Support/com.mitchellh.ghostty/config`   |
-| `starship/`  | `~/.config/starship.toml`                                      |
-| `aerospace/` | `~/.config/aerospace/aerospace.toml`                           |
-| `karabiner/` | `~/.config/karabiner/karabiner.json`                           |
-| `sketchybar/`| `~/.config/sketchybar/`                                        |
-| `borders/`   | `~/.config/borders/bordersrc`                                  |
-| `tmux/`      | `~/.config/tmux/tmux.conf`                                     |
-| `atuin/`     | `~/.config/atuin/config.toml`                                  |
-| `fastfetch/` | `~/.config/fastfetch/`                                         |
-| `codex/`     | `~/.codex/AGENTS.md`                                           |
-| `claude/`    | `~/.claude/`                                                   |
-| `services/`  | `~/Library/Services/` (Finder Quick Actions)                   |
-
-## Hyper-key bindings
-
-Hyper = `⌘⌃⌥⇧` (sent when holding Caps Lock).
-
-**App launchers**
-
-| Chord     | App           |
-|-----------|---------------|
-| Hyper+A   | Google Chrome |
-| Hyper+G   | Ghostty       |
-| Hyper+E   | WhatsApp      |
-| Hyper+C   | ChatGPT       |
-
-**AeroSpace**
-
-| Chord           | Action                    |
-|-----------------|---------------------------|
-| Hyper+H/J/K/L   | Focus left/down/up/right  |
-| Hyper+1..5      | Switch to workspace 1..5  |
-| Hyper+R         | Resize submode            |
-| Hyper+V         | Move submode              |
-| Hyper+F         | Fullscreen                |
-| Hyper+/         | Toggle tiling layout      |
-| Hyper+Space     | Toggle floating           |
-| Hyper+Tab       | Last workspace            |
-
-Workspaces: 1=Main, 2=Terminal, 3=IDE, 4=Spotify, 5=Overflow.
-
-## Finder Quick Actions
-
-Two Services ship with the `services/` package:
-
-- **Open Claude Here** — right-click any folder in Finder → Quick Actions / Services → opens Ghostty in that folder and runs `claude`.
-- **Open Claude in Current Folder** — Finder menubar → Services → uses the front Finder window's path. Bind a shortcut in System Settings → Keyboard → Keyboard Shortcuts → Services if you want a key for it.
-
-Both invoke `zsh -ic claude` so your `.zshrc` aliases (e.g. the Newt-wrapped `claude`) are honored.
-
-## Manual post-install steps
-
-1. Grant Accessibility / Input Monitoring / Screen Recording to: **Karabiner-Elements, AeroSpace, Raycast, SketchyBar, Ice**.
-2. Open **Spokenly** → set global hotkey to **F18**.
-3. `gh auth login`
-4. Sign in to App Store (for `mas` Spokenly install).
-5. After first `claude` CLI run: `bash scripts/setup-mcp.sh` to register MCP servers.
+Hold Caps Lock and press **A** for Google Chrome, **G** for Ghostty,
+**E** for WhatsApp, or **C** for ChatGPT. Karabiner handles these shortcuts.
+Hammerspoon redirects Apple Music to Spotify.

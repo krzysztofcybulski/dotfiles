@@ -1,4 +1,3 @@
 .DS_Store
-.claude/settings.local.json
-*.log
-.cache/
+/config/espanso/
+/config/karabiner/automatic_backups/
